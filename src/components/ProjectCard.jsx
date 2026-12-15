@@ -10,6 +10,11 @@ function Title({ children }) {
   return <h3 className="card-title">{children}</h3>
 }
 
+function Role({ children }) {
+  if (!children) return null
+  return <p className="project-role">{children}</p>
+}
+
 function Description({ children }) {
   return <p className="project-description">{children}</p>
 }
@@ -41,4 +46,4 @@ function Link({ href, children }) {
   )
 }
 
-export const ProjectCard = { Root, Title, Description, Tags, Links, Link }
+export const ProjectCard = { Root, Title, Role, Description, Tags, Links, Link }

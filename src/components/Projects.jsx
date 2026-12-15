@@ -64,11 +64,15 @@ export function Projects() {
           {visible.map((project) => (
             <ProjectCard.Root key={project.title}>
               <ProjectCard.Title>{project.title}</ProjectCard.Title>
+              <ProjectCard.Role>{project.role}</ProjectCard.Role>
               <ProjectCard.Description>{project.description}</ProjectCard.Description>
               <ProjectCard.Tags tags={project.tags} />
               <ProjectCard.Links>
-                <ProjectCard.Link href={project.repo}>Código</ProjectCard.Link>
-                <ProjectCard.Link href={project.demo}>Demo</ProjectCard.Link>
+                {project.links.map((link) => (
+                  <ProjectCard.Link key={link.href} href={link.href}>
+                    {link.label}
+                  </ProjectCard.Link>
+                ))}
               </ProjectCard.Links>
             </ProjectCard.Root>
           ))}
