@@ -128,11 +128,11 @@ export const projects = [
   },
   {
     icon: '💰',
-    kind: 'API',
-    title: 'Finanzas API',
+    kind: 'Web · API',
+    title: 'Plataforma web del área de Finanzas',
     description:
-      'API en .NET para procesos financieros: conciliación bancaria, facturas y notificaciones de pago a proveedores, comprobantes de retención en PDF y envío de correos.',
-    tags: ['C#', '.NET', 'SQL Server'],
+      'Aplicación web para el área de Finanzas con módulos de compras, ventas y contabilidad, incluida la conciliación bancaria. Se apoya en una API en .NET que gestiona facturas y notificaciones de pago a proveedores, genera comprobantes de retención en PDF y envía correos.',
+    tags: ['React', 'C#', '.NET', 'SQL Server'],
     links: [],
   },
   {
