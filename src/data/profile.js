@@ -31,7 +31,7 @@ export const profile = {
   stats: [
     { value: '4+', label: 'años desarrollando software empresarial' },
     { value: 'Lead', label: 'de un equipo de desarrollo mobile y web' },
-    { value: '25+', label: 'repositorios públicos en GitHub' },
+    { value: '25+', label: 'repositorios en GitHub' },
   ],
   // Deja en '' cualquier enlace que no quieras mostrar.
   links: {
@@ -84,7 +84,7 @@ export const skills = [
 ]
 
 // layout: 'wide' ocupa las dos columnas en escritorio.
-// links: deja [] para no mostrar enlaces de código.
+// links: [{ label, href }] para enlazar al código; [] para no mostrar enlaces.
 export const projects = [
   {
     icon: '📦',
@@ -95,10 +95,7 @@ export const projects = [
     description:
       'Aplicación móvil y web para el control y tracking de materia prima en los procesos de recepción, almacenamiento y despacho. Lideré la definición técnica y la coordinación con el área de bodega, mejorando la trazabilidad, reduciendo errores operativos y optimizando el control de inventarios.',
     tags: ['React Native', 'React JS', '.NET', 'SQL Server'],
-    links: [
-      { label: 'App', href: `${GH}/WMSAPP` },
-      { label: 'Web', href: `${GH}/wms-web` },
-    ],
+    links: [],
   },
   {
     icon: '🧵',
@@ -108,11 +105,7 @@ export const projects = [
     description:
       'Aplicación para digitalizar auditorías de calidad de producto y materia prima, con inspecciones visuales y pruebas de calidad. Lideré la definición del flujo de auditoría y la estandarización de los registros, logrando mayor control, trazabilidad e información inmediata para el área de calidad.',
     tags: ['React Native', '.NET', 'SQL Server'],
-    links: [
-      { label: 'PantQuality', href: `${GH}/PantQualityV1` },
-      { label: 'Auditelas', href: `${GH}/Auditelas` },
-      { label: 'CalidadWeb', href: `${GH}/CalidadWeb` },
-    ],
+    links: [],
   },
   {
     icon: '🧳',
@@ -121,7 +114,7 @@ export const projects = [
     description:
       'App móvil para registrar viajes y gastos de viaje, con historial, captura con cámara y registros pendientes de sincronizar, conectada a una API en .NET con catálogos de empresas, monedas y tipos de gasto.',
     tags: ['React Native', 'Expo', 'C#', '.NET'],
-    links: [{ label: 'App', href: `${GH}/Gira-App` }],
+    links: [],
   },
   {
     icon: '📊',
@@ -168,14 +161,5 @@ export const github = {
   user: 'borisavila539',
   count: 6,
   // Repositorios que no se muestran en “Actividad reciente”.
-  hidden: [
-    'Portafolio',
-    'ConciliacionReact',
-    'WMS_API',
-    'FinanzasAPI',
-    'ApiGiraAsesor',
-    'OdooUnikFashion',
-    'Gira',
-    'spotiapp',
-  ],
+  hidden: ['Portafolio'],
 }
