@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Boris Avila · Portafolio</title>
+    <meta name="description" content="Portafolio de Boris Avila: proyectos, experiencia y contacto." />
+    <meta name="theme-color" content="#0b0d10" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <!-- Fija el tema antes del primer pintado para evitar el parpadeo claro/oscuro. -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme:v1')
+          var theme = saved === 'light' || saved === 'dark'
+            ? saved
+            : (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
+          document.documentElement.dataset.theme = theme
+          document.querySelector('meta[name="theme-color"]')
+            .setAttribute('content', theme === 'light' ? '#f7f7f5' : '#0b0d10')
+        } catch (e) {}
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
