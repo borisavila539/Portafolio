@@ -127,12 +127,33 @@ export const projects = [
     ],
   },
   {
-    icon: '💰',
+    icon: '📊',
     kind: 'Web · API',
+    layout: 'wide',
     title: 'Plataforma web del área de Finanzas',
     description:
-      'Aplicación web para el área de Finanzas con módulos de compras, ventas y contabilidad, incluida la conciliación bancaria. Se apoya en una API en .NET que gestiona facturas y notificaciones de pago a proveedores, genera comprobantes de retención en PDF y envía correos.',
-    tags: ['React', 'C#', '.NET', 'SQL Server'],
+      'Aplicación web para el área de Finanzas que consulta los datos de Microsoft Dynamics AX sin modificarlos, a través de una API propia en .NET 8, y exporta cada reporte a Excel y PDF.',
+    modules: [
+      {
+        name: 'Ventas',
+        detail: 'conciliación del auxiliar de clientes contra contabilidad, con indicadores, detalle por cliente y vencimientos.',
+      },
+      {
+        name: 'Compras',
+        detail: 'antigüedad de saldos de proveedores por períodos de 30, 60 y 90 días, con los mismos resultados que el reporte de AX.',
+      },
+      { name: 'Contabilidad', detail: 'libro mayor, libro diario y folios de libros contables.' },
+    ],
+    tags: ['React', 'TypeScript', '.NET 8', 'SQL Server', 'Dynamics AX'],
+    links: [],
+  },
+  {
+    icon: '💰',
+    kind: 'API',
+    title: 'Finanzas API',
+    description:
+      'API en .NET para procesos financieros: conciliación bancaria, facturas y notificaciones de pago a proveedores, comprobantes de retención en PDF y envío de correos.',
+    tags: ['C#', '.NET', 'SQL Server'],
     links: [],
   },
   {
@@ -150,5 +171,5 @@ export const github = {
   user: 'borisavila539',
   count: 6,
   // Repositorios que no se muestran en “Actividad reciente”.
-  hidden: ['Portafolio', 'WMS_API', 'FinanzasAPI', 'ApiGiraAsesor', 'OdooUnikFashion'],
+  hidden: ['Portafolio', 'ConciliacionReact', 'WMS_API', 'FinanzasAPI', 'ApiGiraAsesor', 'OdooUnikFashion'],
 }

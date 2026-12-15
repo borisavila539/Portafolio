@@ -14,6 +14,7 @@ export function Projects() {
             <ProjectCard.Title>{p.title}</ProjectCard.Title>
             <ProjectCard.Role>{p.role}</ProjectCard.Role>
             <ProjectCard.Description>{p.description}</ProjectCard.Description>
+            <ProjectCard.Modules modules={p.modules} />
             <ProjectCard.Tags tags={p.tags} />
             <ProjectCard.Links links={p.links} />
           </ProjectCard.Root>

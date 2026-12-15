@@ -30,6 +30,19 @@ function Description({ children }) {
   return <p>{children}</p>
 }
 
+function Modules({ modules }) {
+  if (!modules?.length) return null
+  return (
+    <ul className="project__modules">
+      {modules.map((m) => (
+        <li key={m.name}>
+          <strong>{m.name}:</strong> {m.detail}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 function Tags({ tags }) {
   if (tags.length === 0) return null
   return (
@@ -56,4 +69,4 @@ function Links({ links }) {
   )
 }
 
-export const ProjectCard = { Root, Top, Title, Role, Description, Tags, Links }
+export const ProjectCard = { Root, Top, Title, Role, Description, Modules, Tags, Links }
