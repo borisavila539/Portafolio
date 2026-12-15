@@ -1,32 +1,42 @@
 import { profile } from '../data/profile.js'
-import { SocialLinks } from './SocialLinks.jsx'
+import { RichText } from './RichText.jsx'
+import { Typewriter } from './Typewriter.jsx'
 
 export function Hero() {
   return (
     <section id="inicio" className="hero" aria-labelledby="inicio-title">
-      <div className="container">
-        <p className="eyebrow">
-          Hola, soy
-        </p>
-        <h1 id="inicio-title" className="hero-title">
-          <span translate="no">{profile.name}</span>
-          <span className="hero-role">{profile.role}</span>
-        </h1>
-        <p className="hero-summary">{profile.summary}</p>
-        <div className="hero-actions">
-          <a href="#proyectos" className="button button-primary">
-            Ver proyectos
-          </a>
-          <a href="#contacto" className="button button-ghost">
-            Contactarme
-          </a>
-          {profile.links.cv ? (
-            <a href={profile.links.cv} className="button button-ghost" download>
-              Descargar CV
+      <div className="container hero__inner">
+        <div className="hero__text">
+          <p className="mono accent">{profile.greeting}</p>
+          <h1 id="inicio-title" translate="no">
+            {profile.name}.
+          </h1>
+          <p className="hero__subtitle">
+            {profile.typedPrefix} <Typewriter words={profile.typedWords} />
+          </p>
+          <p className="hero__lead">
+            <RichText text={profile.lead} />
+          </p>
+          <div className="hero__actions">
+            <a href="#proyectos" className="btn">
+              Ver proyectos
             </a>
-          ) : null}
+            {profile.links.github ? (
+              <a href={profile.links.github} target="_blank" rel="noopener noreferrer" className="btn btn--ghost">
+                GitHub <span aria-hidden="true">↗</span>
+              </a>
+            ) : null}
+          </div>
         </div>
-        <SocialLinks />
+        <div className="hero__avatar">
+          <img
+            src={profile.avatar}
+            alt={`Foto de ${profile.name}`}
+            width="280"
+            height="280"
+            fetchPriority="high"
+          />
+        </div>
       </div>
     </section>
   )

@@ -5,11 +5,11 @@ Portafolio personal hecho con **React 19 + Vite** y publicado en **GitHub Pages*
 ## Editar el contenido
 
 Todo el texto está en [`src/data/profile.js`](src/data/profile.js): nombre, rol, bio, enlaces,
-habilidades, proyectos y experiencia. Reemplaza las líneas marcadas con `TODO`.
+habilidades, proyectos y experiencia. En los textos, `**así**` se muestra en negrita.
 Los componentes no necesitan cambios.
 
-- Para mostrar un botón de CV, copia el PDF a `public/cv.pdf` y pon `cv: './cv.pdf'`.
-- Deja un enlace en `''` para ocultarlo.
+- La foto está en `public/foto.jpg`; reemplázala por otra con el mismo nombre si quieres.
+- Deja un enlace en `''` para ocultarlo. Los repositorios de `github.hidden` no aparecen en “Actividad reciente”.
 
 ## Publicar en GitHub Pages
 
@@ -44,8 +44,8 @@ npm run preview   # sirve /dist para revisarlo
 ```
 src/
   data/profile.js        ← contenido editable
-  theme/                 ← tema claro/oscuro (sin parpadeo al cargar)
   components/            ← secciones de la página
+  hooks/                 ← animación de aparición
   styles.css             ← estilos y variables de color
 .github/workflows/deploy.yml  ← publicación automática
 ```

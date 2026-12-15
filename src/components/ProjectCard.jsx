@@ -1,30 +1,41 @@
-import { ArrowIcon } from './Icons.jsx'
-
 // Componente compuesto: cada parte es opcional y se combina con children,
-// en lugar de acumular props booleanas como showDemo/showTags.
-function Root({ children }) {
-  return <article className="card project-card">{children}</article>
+// en lugar de acumular props booleanas (showRole, showLinks, isWide…).
+const LAYOUT_CLASS = { wide: 'project project--wide' }
+
+function Root({ layout, children }) {
+  return <article className={LAYOUT_CLASS[layout] ?? 'project'}>{children}</article>
+}
+
+function Top({ icon, kind }) {
+  return (
+    <div className="project__top">
+      <span className="project__icon" aria-hidden="true">
+        {icon}
+      </span>
+      <span className="project__kind">{kind}</span>
+    </div>
+  )
 }
 
 function Title({ children }) {
-  return <h3 className="card-title">{children}</h3>
+  return <h3>{children}</h3>
 }
 
 function Role({ children }) {
   if (!children) return null
-  return <p className="project-role">{children}</p>
+  return <span className="project__role">{children}</span>
 }
 
 function Description({ children }) {
-  return <p className="project-description">{children}</p>
+  return <p>{children}</p>
 }
 
 function Tags({ tags }) {
   if (tags.length === 0) return null
   return (
-    <ul className="tag-list" aria-label="Tecnologías">
+    <ul className="tags" aria-label="Tecnologías">
       {tags.map((tag) => (
-        <li key={tag} className="tag" translate="no">
+        <li key={tag} translate="no">
           {tag}
         </li>
       ))}
@@ -32,18 +43,17 @@ function Tags({ tags }) {
   )
 }
 
-function Links({ children }) {
-  return <div className="project-links">{children}</div>
-}
-
-function Link({ href, children }) {
-  if (!href) return null
+function Links({ links }) {
+  if (links.length === 0) return null
   return (
-    <a href={href} className="text-link" target="_blank" rel="noopener noreferrer">
-      {children}
-      <ArrowIcon />
-    </a>
+    <div className="project__links">
+      {links.map((link) => (
+        <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">
+          {link.label} <span aria-hidden="true">↗</span>
+        </a>
+      ))}
+    </div>
   )
 }
 
-export const ProjectCard = { Root, Title, Role, Description, Tags, Links, Link }
+export const ProjectCard = { Root, Top, Title, Role, Description, Tags, Links }

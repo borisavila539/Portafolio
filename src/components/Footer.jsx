@@ -4,13 +4,10 @@ const year = new Date().getFullYear()
 
 export function Footer() {
   return (
-    <footer className="site-footer">
-      <div className="container">
-        <p className="muted">
-          © {year} <span translate="no">{profile.name}</span>. Hecho con <span translate="no">React</span> y{' '}
-          <span translate="no">Vite</span>.
-        </p>
-      </div>
+    <footer className="footer">
+      <p className="mono">
+        Diseñado y construido por <span translate="no">{profile.name}</span> · {year}
+      </p>
     </footer>
   )
 }

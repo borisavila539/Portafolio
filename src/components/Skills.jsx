@@ -4,24 +4,19 @@ import { Section } from './Section.jsx'
 export function Skills() {
   return (
     <Section id="habilidades">
-      <Section.Eyebrow>02</Section.Eyebrow>
-      <Section.Title>Habilidades</Section.Title>
-      <div className="skills-grid">
-        {skills.map(({ group, kind, items }) => (
-          <div key={group} className="card">
-            <h3 className="card-title">{group}</h3>
-            <ul className="tag-list">
-              {items.map((item) =>
-                kind === 'tech' ? (
-                  <li key={item} className="tag" translate="no">
-                    {item}
-                  </li>
-                ) : (
-                  <li key={item} className="tag tag-soft">
-                    {item}
-                  </li>
-                ),
-              )}
+      <Section.Title number="03">Habilidades</Section.Title>
+      <div className="skills">
+        {skills.map(({ icon, group, kind, items }) => (
+          <div key={group} className="skill-card">
+            <h3>
+              <span aria-hidden="true">{icon}</span> {group}
+            </h3>
+            <ul className="tags">
+              {items.map((item) => (
+                <li key={item} translate={kind === 'tech' ? 'no' : undefined}>
+                  {item}
+                </li>
+              ))}
             </ul>
           </div>
         ))}

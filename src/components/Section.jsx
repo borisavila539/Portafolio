@@ -1,12 +1,14 @@
 import { createContext, use } from 'react'
+import { useReveal } from '../hooks/useReveal.js'
 
-// Componente compuesto: <Section id> <Section.Eyebrow/> <Section.Title/> … </Section>
-// El id se comparte por contexto para enlazar aria-labelledby sin props repetidas.
+// Componente compuesto: <Section id> <Section.Title number="01">…</Section.Title> … </Section>
+// El id se comparte por contexto para enlazar aria-labelledby sin repetir props.
 const SectionContext = createContext({ id: '' })
 
 function SectionRoot({ id, children }) {
+  const ref = useReveal()
   return (
-    <section id={id} className="section" aria-labelledby={`${id}-title`}>
+    <section ref={ref} id={id} className="section reveal" aria-labelledby={`${id}-title`}>
       <SectionContext value={{ id }}>
         <div className="container">{children}</div>
       </SectionContext>
@@ -14,20 +16,20 @@ function SectionRoot({ id, children }) {
   )
 }
 
-function SectionEyebrow({ children }) {
-  return <p className="eyebrow">{children}</p>
-}
-
-function SectionTitle({ children }) {
+function SectionTitle({ number, children }) {
   const { id } = use(SectionContext)
   return (
-    <h2 id={`${id}-title`} className="section-title">
-      {children}
+    <h2 id={`${id}-title`} className="section__title">
+      <span className="mono accent">{number}.</span> {children}
     </h2>
   )
 }
 
+function SectionSubtitle({ children }) {
+  return <h3 className="sub-title">{children}</h3>
+}
+
 export const Section = Object.assign(SectionRoot, {
-  Eyebrow: SectionEyebrow,
   Title: SectionTitle,
+  Subtitle: SectionSubtitle,
 })
