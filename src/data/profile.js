@@ -121,10 +121,7 @@ export const projects = [
     description:
       'App móvil para registrar viajes y gastos de viaje, con historial, captura con cámara y registros pendientes de sincronizar, conectada a una API en .NET con catálogos de empresas, monedas y tipos de gasto.',
     tags: ['React Native', 'Expo', 'C#', '.NET'],
-    links: [
-      { label: 'App', href: `${GH}/Gira-App` },
-      { label: 'Gira', href: `${GH}/Gira` },
-    ],
+    links: [{ label: 'App', href: `${GH}/Gira-App` }],
   },
   {
     icon: '📊',
@@ -171,5 +168,14 @@ export const github = {
   user: 'borisavila539',
   count: 6,
   // Repositorios que no se muestran en “Actividad reciente”.
-  hidden: ['Portafolio', 'ConciliacionReact', 'WMS_API', 'FinanzasAPI', 'ApiGiraAsesor', 'OdooUnikFashion'],
+  hidden: [
+    'Portafolio',
+    'ConciliacionReact',
+    'WMS_API',
+    'FinanzasAPI',
+    'ApiGiraAsesor',
+    'OdooUnikFashion',
+    'Gira',
+    'spotiapp',
+  ],
 }
